@@ -1,58 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Garuda-Hub (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Hasil refactoring prototipe PHP Native `garuda-hub-legacy` (folder `src/`) ke **Laravel** dengan arsitektur **MVC** dan **Eloquent ORM**. Kode lama dibiarkan di `src/` sebagai pembanding.
 
-## About Laravel
+## Cara menjalankan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Syarat: PHP 8.3+, Composer, MySQL.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd garuda-hub-laravel
+composer install
+cp .env.example .env
+php artisan key:generate
+# buat database kosong: garuda_hub_laravel, lalu sesuaikan DB_* di .env bila perlu
+php artisan migrate:fresh --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka http://127.0.0.1:8000
 
-## Contributing
+## Akun demo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Semua data fiktif. Password sama dengan yang tertulis di README repo asli (bagian kredensial demo).
 
-## Code of Conduct
+| Peran | Email |
+|---|---|
+| Admin | admin@example.com |
+| Klien | budi@example.com |
+| Developer | dewi@example.com |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Skema database
 
-## Security Vulnerabilities
+```
+users 1 ──< projects 1 ──< bids >── 1 users
+(klien)                          (developer)
+projects.winner_bid_id ──> bids.id   (maksimal satu pemenang)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Perbaikan terhadap skema lama:
+- `is_winner` pada `bids` diganti `projects.winner_bid_id` (foreign key + unique), sehingga database sendiri menjamin satu pemenang per proyek.
+- Semua tabel memiliki `created_at` dan `updated_at`.
+- Harga dan budget `unsigned`, aturan `CHECK` dipertahankan.
+- Nama kolom mengikuti konvensi Laravel.
 
-## License
+## Pemetaan MVC
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Kode lama (`src/index.php`) | Laravel |
+|---|---|
+| Peta `ROUTES` | `routes/web.php` |
+| `page_*()` | `app/Http/Controllers/*` |
+| Query `mysqli` | `app/Models/*` (Eloquent) |
+| HTML di dalam `echo` | `resources/views/*` (Blade) |
+| Cek peran manual | `app/Policies/ProjectPolicy.php` |
+| Token CSRF manual | `@csrf` |
+| `bid_create`, `bid_pick` | `BidController` (transaksi + `lockForUpdate`) |
+
+## Fitur
+
+Daftar, masuk, dan keluar; daftar, cari, dan detail proyek; klien memasang, mengubah, dan menghapus proyek; developer mengajukan penawaran; klien memilih pemenang; dasbor per peran; panel admin untuk mengelola user dan proyek.
+
+## Riwayat commit
+
+Pengerjaan dilakukan bertahap dengan Git di branch `raditya-garuda`; lihat `git log`.

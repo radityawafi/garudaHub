@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class LegacyDataSeeder extends Seeder
 {
@@ -12,9 +13,7 @@ class LegacyDataSeeder extends Seeder
         $now = now();
         $time = ['created_at' => $now, 'updated_at' => $now];
 
-        $adm = '$2y$12$Whu4zQHp93BcHk.eOQI3kO3gQ0ByvWBQ4cGOLQlljMHGhnEfgi5ue';
-        $cli = '$2y$12$AW89bpkcNUdJpelLaz3CSuFoq24tXbzQFb7JHtT2gwK4HKOjKOIAS';
-        $dev = '$2y$12$72QTYKig6d0/wW8itXUS5OCiccRGDcgsbo4Wlcaa6nxKrJls3pER.';
+        $adm = $cli = $dev = Hash::make('password123');
 
         // [id, name, email, password, role]
         $users = [
