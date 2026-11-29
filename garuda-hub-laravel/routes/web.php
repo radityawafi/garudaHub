@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BidController;
 
 Route::get('/', [ProjectController::class, 'index'])->name('home');
 
@@ -22,7 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->whereNumber('project')->name('projects.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->whereNumber('project')->name('projects.destroy');
 
-    // ↓ route dari commit 12, 13, dan 14 ditambahkan di sini
+    Route::post('/projects/{project}/bids', [BidController::class, 'store'])->whereNumber('project')->name('bids.store');
+    Route::post('/projects/{project}/winner', [BidController::class, 'pick'])->whereNumber('project')->name('bids.pick');
 });
 
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->whereNumber('project')->name('projects.show');
