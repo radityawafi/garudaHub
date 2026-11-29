@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BidController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', [ProjectController::class, 'index'])->name('home');
 
@@ -22,7 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->whereNumber('project')->name('projects.edit');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->whereNumber('project')->name('projects.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->whereNumber('project')->name('projects.destroy');
-
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/projects/{project}/bids', [BidController::class, 'store'])->whereNumber('project')->name('bids.store');
     Route::post('/projects/{project}/winner', [BidController::class, 'pick'])->whereNumber('project')->name('bids.pick');
 });
