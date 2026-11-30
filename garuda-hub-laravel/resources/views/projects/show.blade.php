@@ -18,7 +18,7 @@
         <a class="btn sm sec" href="{{ route('projects.edit', $project) }}">Ubah proyek</a>
     @endcan
     @can('delete', $project)
-        <form class="inline" method="post" action="{{ route('projects.destroy', $project) }}" onsubmit="return confirm('Hapus proyek beserta penawarannya?')">
+        <form class="inline" method="post" action="..." data-confirm="Hapus proyek beserta penawarannya?">
             @csrf
             @method('DELETE')
             <button class="sm danger" type="submit">Hapus proyek</button>
@@ -42,7 +42,7 @@
                     <td>{!! nl2br(e($bid->proposal)) !!}</td>
                     <td>
                         @can('pickWinner', $project)
-                            <form method="post" action="{{ route('bids.pick', $project) }}" onsubmit="return confirm('Pilih penawaran ini sebagai pemenang?')">
+                           <form class="inline" method="post" action="..." data-confirm="Hapus proyek beserta penawarannya?">
                                 @csrf
                                 <input type="hidden" name="bid_id" value="{{ $bid->id }}">
                                 <button class="sm">Pilih pemenang</button>

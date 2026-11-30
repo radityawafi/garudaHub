@@ -28,7 +28,7 @@
                             </select>
                             <button class="sm" type="submit">Ubah</button>
                         </form>
-                        <form class="inline" method="post" action="{{ route('admin.users.destroy', $u) }}" onsubmit="return confirm('Hapus user beserta proyek dan penawarannya?')">
+                        <form class="inline" method="post" action="..." data-confirm="Hapus proyek beserta penawarannya?">
                             @csrf
                             @method('DELETE')
                             <button class="sm sec" type="submit">Hapus</button>
@@ -51,7 +51,7 @@
                 <td>{{ $p->client->name }}</td>
                 <td><span class="badge {{ $p->status === 'open' ? 'open' : 'closed' }}">{{ $p->status === 'open' ? 'terbuka' : 'ditutup' }}</span></td>
                 <td>
-                    <form class="inline" method="post" action="{{ route('projects.destroy', $p) }}" onsubmit="return confirm('Hapus proyek beserta penawarannya?')">
+                    <form class="inline" method="post" action="..." data-confirm="Hapus proyek beserta penawarannya?">
                         @csrf
                         @method('DELETE')
                         <input type="hidden" name="from_admin" value="1">
