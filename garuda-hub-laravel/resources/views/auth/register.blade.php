@@ -10,8 +10,8 @@
         <input name="name" maxlength="100" required value="{{ old('name') }}">
         <label>Email</label>
         <input name="email" type="email" maxlength="100" required value="{{ old('email') }}">
-        <label>Password (min. 6 karakter)</label>
-        <input name="password" type="password" minlength="6" maxlength="72" required autocomplete="new-password">
+        <label>Password (min. 8 karakter, huruf dan angka)</label>
+        <input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password">
         <label>Peran</label>
         <select name="role">
             <option value="client" @selected(old('role', 'client') === 'client')>Klien</option>
