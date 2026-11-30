@@ -61,3 +61,13 @@ Daftar, masuk, dan keluar; daftar, cari, dan detail proyek; klien memasang, meng
 ## Riwayat commit
 
 Pengerjaan dilakukan bertahap dengan Git di branch `raditya-garuda`; lihat `git log`.
+
+## Keamanan
+
+- Password di-hash dengan bcrypt (cost 12); kebijakan password minimal 8 karakter dengan huruf dan angka.
+- Session disimpan di database, dienkripsi, cookie `HttpOnly` dan `SameSite=Lax`, ID sesi diregenerasi saat login dan dihancurkan saat logout.
+- Semua form POST dilindungi token CSRF (`@csrf`).
+- Output di-encode otomatis oleh Blade (`{{ }}`), mencegah Stored XSS pada judul dan deskripsi proyek.
+- Query memakai Eloquent (prepared statement), mencegah SQL Injection.
+- Header keamanan (CSP, X-Frame-Options, X-Content-Type-Options, dan lainnya) dipasang lewat middleware `SecurityHeaders`.
+- Hasil pemindaian OWASP ZAP: tidak ada temuan High/Critical.
