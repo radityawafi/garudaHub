@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <script src="{{ asset('js/app.js') }}" defer></script>
-<body>
+<body> <!-- NIM: 252410102075 - Muhammad Raditya Wafi Putra -->
 <header><div class="in">
     <a class="brand" href="{{ route('home') }}">Garuda-Hub</a>
     <a href="{{ route('home') }}">Proyek</a>
